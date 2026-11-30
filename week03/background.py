@@ -252,7 +252,7 @@ def _is_connected(A):
     A = np.asarray(A) > 0
     seen, frontier = {0}, [0]
     while frontier:
-        i = frontier.pop()
+        i = frontier.pop(0)
         for j in np.nonzero(A[i] | A[:, i])[0]:
             if int(j) not in seen:
                 seen.add(int(j)); frontier.append(int(j))
