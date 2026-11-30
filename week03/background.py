@@ -259,6 +259,8 @@ def _is_connected(A):
     return len(seen) == len(A)
 
 
+# 4. 연결 판정 ---------------------------------------------------------------------------
+
 def check_connected(is_connected):
     """④ 연결 판정을 여러 그래프로 확인한다."""
     chain = np.zeros((4, 4)); chain[0, 1] = chain[1, 2] = chain[2, 3] = 1
@@ -274,7 +276,7 @@ def check_connected(is_connected):
     table(rows, header=_t(("그래프", "내 결과", "답", ""), ("graph", "mine", "answer", "")))
 
 
-# 4. 합의 비행 ---------------------------------------------------------------------------
+# 5. 합의 비행 ---------------------------------------------------------------------------
 
 def _consensus_run(consensus_step, offsets, graph, k=0.02, seed=0):
     w = _world(seed)
@@ -338,7 +340,7 @@ def consensus_flight(consensus_step, hexagon_offsets, graph="ring", k=0.02, vide
 
 def compare_graphs(consensus_step, hexagon_offsets, is_connected=None, graphs=("ring", "star", "split"), k=0.02):
     """같은 시작에서 연락망(그래프)만 바꿔 날리고 대형 오차를 겹쳐 그린다.
-    is_connected를 주면(집에서 만든 ④) 마지막 칸의 연결 판정에 그것을 쓴다."""
+    is_connected를 주면(4단계에서 만든 ④) 마지막 칸의 연결 판정에 그것을 쓴다."""
     O = np.asarray(filled(hexagon_offsets(6, 0.8)), float)
     check = is_connected or _is_connected
     fig, (ae, *axs) = plt.subplots(1, 1 + len(graphs), figsize=(4 + 3 * len(graphs), 3.8),
