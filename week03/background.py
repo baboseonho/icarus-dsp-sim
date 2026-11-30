@@ -181,7 +181,7 @@ def consensus_picture(k=0.2, graph="ring", seed=1):
     """③ 그림: 핀 여섯 개와 연락망, 그리고 합의 한 걸음에 각 핀이 움직일 화살표 k·Σ(이웃 − 나)."""
     A = np.asarray(GRAPHS[graph](), float)
     X = scatter(seed, box=1.5)[:, :2]
-    step = k * (A @ X - A.sum(1, keepdims=True) * X)
+    step = k * (A @ X - np.diag(A.sum(1)) @ X)
     fig, ax = plt.subplots(figsize=(5.6, 5.2))
     for i in range(N):
         for j in range(i + 1, N):
@@ -211,7 +211,7 @@ def check_consensus(consensus_step):
     A = np.ones((3, 3)) - np.eye(3)
     X0 = X.copy()
     Xn = np.asarray(filled(consensus_step(X, A, 0.1)), float)
-    want = X + 0.1 * (A @ X - A.sum(1, keepdims=True) * X)
+    want = X + 0.1 * (A @ X - np.diag(A.sum(1)) @ X)
     same, changed = _t("그대로", "unchanged"), _t("바뀜", "changed")
     rows = [(_t("세 친구, 모두가 모두와, k = 0.1", "three friends, all ↔ all, k = 0.1"),
              np.array2string(Xn[1], precision=2) + _t(" (두 번째 친구)", " (second friend)"),
