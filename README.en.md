@@ -12,7 +12,7 @@ formation and fly without hitting each other.
 | 1 | Feedback for one drone (PID) | open ([`week01/`](week01/README.en.md)) |
 | 2 | Cascaded control and waypoints | open ([`week02/`](week02/README.en.md)) |
 | 3 | Formations and consensus (centralised) | open ([`week03/`](week03/README.en.md)) |
-| 4 | Distributed consensus on ROS 2 | opens on the day |
+| 4 | Distributed consensus on ROS 2 | open ([`week04/`](week04/README.en.md)) |
 | 5 | Collision avoidance and the final challenge | opens on the day |
 
 The installer (`setup/`) installs everything the five weeks need in one go. Each week's folder (`week01/`, ...)
